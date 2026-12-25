@@ -1,0 +1,279 @@
+﻿
+:root {
+  --mau-nen-trang: #141a2b;
+  --mau-chu-chinh: #ffffff;
+  --mau-tieu-de: #94a3b8;
+  --mau-nhan-chu: #cbd5e1;
+  --mau-nen-the: rgba(45, 55, 78, 0.55);
+  --mau-nen-the-hover: rgba(55, 68, 96, 0.75);
+  --mau-vien-the: rgba(255, 255, 255, 0.12);
+  --mau-vien-the-hover: rgba(255, 255, 255, 0.25);
+
+  --kich-thuoc-hop: 100px;
+  --kich-thuoc-khoi: 96px;
+  --bo-goc-the: 16px;
+  --bo-goc-hop: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: var(--mau-nen-trang);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 50px 20px;
+  color: var(--mau-chu-chinh);
+}
+
+#khung-chinh {
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.tieu-de-phan {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--mau-tieu-de);
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  letter-spacing: 0.5px;
+}
+
+
+.luoi-bai-1 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .luoi-bai-1 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.the-hieu-ung {
+  background: var(--mau-nen-the);
+  border: 1px solid var(--mau-vien-the);
+  border-radius: var(--bo-goc-the);
+  padding: 36px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  cursor: pointer;
+  perspective: 800px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.the-hieu-ung:hover {
+  background: var(--mau-nen-the-hover);
+  border-color: var(--mau-vien-the-hover);
+}
+
+.hop-hieu-ung {
+  width: var(--kich-thuoc-hop);
+  height: var(--kich-thuoc-hop);
+  border-radius: var(--bo-goc-hop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--mau-chu-chinh);
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  user-select: none;
+}
+
+.nhan-ma-lenh {
+  font-size: 15px;
+  color: var(--mau-nhan-chu);
+  font-family: "Consolas", "Fira Code", monospace;
+}
+
+
+.hop-phong-to {
+  background: linear-gradient(135deg, #8cae5d 0%, #6f4ab8 100%);
+}
+.the-hieu-ung:hover .hop-phong-to {
+  transform: scale(1.35);
+}
+
+.hop-xoay {
+  background: linear-gradient(135deg, #7eff89 0%, #ff5864 100%);
+}
+.the-hieu-ung:hover .hop-xoay {
+  transform: rotate(45deg);
+}
+
+.hop-di-chuyen {
+  background: linear-gradient(135deg, #38b6ff 0%, #ab4196 100%);
+}
+.the-hieu-ung:hover .hop-di-chuyen {
+  transform: translateY(-25px);
+}
+
+.hop-nghieng {
+  background: linear-gradient(135deg, #43e97b 0%, #c54141 100%);
+}
+.the-hieu-ung:hover .hop-nghieng {
+  transform: skewX(-15deg);
+}
+
+.hop-ket-hop {
+  background: linear-gradient(135deg, #ff758c 0%, #b340ff 100%);
+}
+.the-hieu-ung:hover .hop-ket-hop {
+  transform: scale(1.2) rotate(30deg) translateY(-15px);
+}
+
+.hop-lat-3d {
+  background: linear-gradient(135deg, #9face6 0%, #ffaadd 100%);
+}
+.the-hieu-ung:hover .hop-lat-3d {
+  transform: rotateY(180deg);
+}
+
+.luoi-bai-2 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  row-gap: 50px;
+  column-gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .luoi-bai-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.muc-chuyen-dong {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+}
+
+.khoi-hinh {
+  width: var(--kich-thuoc-khoi);
+  height: var(--kich-thuoc-khoi);
+  border-radius: var(--bo-goc-the);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--mau-chu-chinh);
+  user-select: none;
+}
+
+.nhan-mo-ta {
+  font-size: 15px;
+  color: var(--mau-nhan-chu);
+}
+
+.hieu-ung-nay {
+  background: linear-gradient(135deg, #6284ff 0%, #6f4ab8 100%);
+  animation: chuyen-dong-nay 1.4s infinite ease-in-out;
+}
+
+.hieu-ung-nhip-dap {
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d875b4 0%, #b84a62 100%);
+  animation: chuyen-dong-nhip-dap 1.6s infinite ease-in-out;
+}
+
+.hieu-ung-xoay {
+  background: linear-gradient(135deg, #38b6ff 0%, #00e1fd 100%);
+  animation: chuyen-dong-xoay 3s infinite linear;
+}
+
+.hieu-ung-truot {
+  background: linear-gradient(135deg, #7e5a65 0%, #7d7446 100%);
+  color: rgba(255, 255, 255, 0.45);
+  animation: chuyen-dong-truot 2.2s infinite alternate ease-in-out;
+}
+
+.hieu-ung-doi-mau {
+  background: #43d97b;
+  animation: chuyen-dong-doi-mau 3s infinite alternate ease-in-out;
+}
+
+.hieu-ung-rung-lac {
+  background: linear-gradient(135deg, #ff5e62 0%, #ff7a33 100%);
+  animation: chuyen-dong-rung-lac 1.2s infinite ease-in-out;
+}
+
+.hieu-ung-troi-noi {
+  border-radius: 50%;
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  color: #0b291e;
+  box-shadow: 0 0 28px rgba(56, 249, 215, 0.55);
+  animation: chuyen-dong-troi-noi 2.4s infinite ease-in-out;
+}
+
+.vong-xoay-tai {
+  width: 76px;
+  height: 76px;
+  margin: 10px 0;
+  border-radius: 50%;
+  border: 5px solid #2b354b;
+  border-top-color: #43d97b;
+  animation: chuyen-dong-xoay 1s infinite linear;
+}
+
+
+@keyframes chuyen-dong-nay {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-22px); }
+}
+
+@keyframes chuyen-dong-nhip-dap {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@keyframes chuyen-dong-xoay {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes chuyen-dong-truot {
+  0% { transform: translateX(-20px); opacity: 0.4; }
+  100% { transform: translateX(20px); opacity: 1; }
+}
+
+@keyframes chuyen-dong-doi-mau {
+  0% { background-color: #43d97b; }
+  50% { background-color: #38b6ff; }
+  100% { background-color: #a855f7; }
+}
+
+@keyframes chuyen-dong-rung-lac {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px) rotate(-3deg); }
+  40%, 80% { transform: translateX(8px) rotate(3deg); }
+}
+
+@keyframes chuyen-dong-troi-noi {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 0 22px rgba(56, 249, 215, 0.45);
+  }
+  50% {
+    transform: translateY(-14px);
+    box-shadow: 0 12px 35px rgba(56, 249, 215, 0.8);
+  }
+}
